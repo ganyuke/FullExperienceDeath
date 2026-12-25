@@ -1,0 +1,5 @@
+name: NoLostExperience
+version: '${version}'
+main: dev.nolostexperience.NoLostExperience
+api-version: '26.4'
+description: Drops all current experience on player death.

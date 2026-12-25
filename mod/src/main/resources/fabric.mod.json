@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "nolostexperience",
+  "version": "${version}",
+  "name": "NoLostExperience",
+  "description": "Drops all current experience on player death.",
+  "environment": "server",
+  "mixins": ["nolostexperience.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4",
+    "java": ">=25"
+  }
+}

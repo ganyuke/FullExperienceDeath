@@ -1,0 +1,30 @@
+plugins {
+    id 'base'
+    id 'net.fabricmc.fabric-loom' version '1.19.7' apply false
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    group = 'dev.nolostexperience'
+    version = '1.0.0+26.4'
+
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(25)
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    tasks.named('processResources') {
+        inputs.property 'version', project.version
+        filesMatching(['plugin.yml', 'fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
+            expand version: project.version
+        }
+    }
+}
+
+tasks.named('assemble') {
+    dependsOn ':paper:assemble', ':mod:assemble'
+}
