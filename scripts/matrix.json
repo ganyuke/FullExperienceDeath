@@ -1,0 +1,34 @@
+[
+  {"platform": "paper", "version": "1.8.8", "jar": "bukkit/build/libs/NoLostExperience-Bukkit-*.jar"},
+  {"platform": "paper", "version": "1.12.2", "jar": "bukkit/build/libs/NoLostExperience-Bukkit-*.jar"},
+  {"platform": "paper", "version": "1.16.5", "jar": "bukkit/build/libs/NoLostExperience-Bukkit-*.jar"},
+  {"platform": "paper", "version": "1.18.2", "jar": "bukkit/build/libs/NoLostExperience-Bukkit-*.jar"},
+  {"platform": "paper", "version": "1.20.1", "jar": "bukkit/build/libs/NoLostExperience-Bukkit-*.jar"},
+  {"platform": "paper", "version": "1.21.11", "jar": "bukkit/build/libs/NoLostExperience-Bukkit-*.jar"},
+  {"platform": "paper", "version": "26.4.1", "jar": "bukkit/build/libs/NoLostExperience-Bukkit-*.jar"},
+
+  {"platform": "fabric", "version": "1.14.4", "jar": "mod-legacy/build/libs/NoLostExperience-Fabric-*.jar"},
+  {"platform": "fabric", "version": "1.16.5", "jar": "mod-legacy/build/libs/NoLostExperience-Fabric-*.jar"},
+  {"platform": "fabric", "version": "1.18.2", "jar": "mod-legacy/build/libs/NoLostExperience-Fabric-*.jar"},
+  {"platform": "fabric", "version": "1.20.1", "jar": "mod-legacy/build/libs/NoLostExperience-Fabric-*.jar"},
+  {"platform": "fabric", "version": "1.21.11", "jar": "mod-legacy/build/libs/NoLostExperience-Fabric-*.jar"},
+  {"platform": "fabric", "version": "26.4.1", "jar": "mod/build/libs/NoLostExperience-Fabric-*.jar"},
+
+  {"platform": "forge", "version": "1.8", "jar": "forge-legacy/build/libs/NoLostExperience-Forge-*.jar"},
+  {"platform": "forge", "version": "1.8.9", "jar": "forge-legacy/build/libs/NoLostExperience-Forge-*.jar"},
+  {"platform": "forge", "version": "1.12.2", "jar": "forge-legacy/build/libs/NoLostExperience-Forge-*.jar"},
+  {"platform": "forge", "version": "1.13.2", "jar": "forge/build/libs/NoLostExperience-Forge-*.jar"},
+  {"platform": "forge", "version": "1.16.5", "jar": "forge/build/libs/NoLostExperience-Forge-*.jar"},
+  {"platform": "forge", "version": "1.17.1", "jar": "forge/build/libs/NoLostExperience-Forge-*.jar"},
+  {"platform": "forge", "version": "1.18.2", "jar": "forge/build/libs/NoLostExperience-Forge-*.jar"},
+  {"platform": "forge", "version": "1.19.2", "jar": "forge/build/libs/NoLostExperience-Forge-*.jar"},
+  {"platform": "forge", "version": "1.20.1", "jar": "forge/build/libs/NoLostExperience-Forge-*.jar"},
+
+  {"platform": "neoforge", "version": "1.20.1", "jar": "forge/build/libs/NoLostExperience-Forge-*.jar"},
+  {"platform": "neoforge", "version": "1.20.4", "jar": "mod-legacy/build/libs/NoLostExperience-NeoForge-*.jar"},
+  {"platform": "neoforge", "version": "1.20.6", "jar": "mod-legacy/build/libs/NoLostExperience-NeoForge-*.jar"},
+  {"platform": "neoforge", "version": "1.21.1", "jar": "mod-legacy/build/libs/NoLostExperience-NeoForge-*.jar"},
+  {"platform": "neoforge", "version": "1.21.11", "jar": "mod-legacy/build/libs/NoLostExperience-NeoForge-*.jar"},
+  {"platform": "neoforge", "version": "26.1", "jar": "mod/build/libs/NoLostExperience-NeoForge-*.jar"},
+  {"platform": "neoforge", "version": "26.4.1", "jar": "mod/build/libs/NoLostExperience-NeoForge-*.jar"}
+]
