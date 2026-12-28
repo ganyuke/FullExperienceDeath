@@ -1,7 +1,7 @@
 name: '${name}'
 version: '${version}'
 main: org.nextcolor.nolostexperience.NoLostExperience
-api-version: '${minecraft_version}'
+api-version: '1.13' # prevent legacy compatibility mode with pre-1.13
 description: '${description}'
 author: '${author}'
 website: '${url}'

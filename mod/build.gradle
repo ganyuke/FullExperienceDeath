@@ -7,6 +7,21 @@ dependencies {
 
 base.archivesName = 'NoLostExperience-Fabric'
 
+tasks.named('processResources') {
+    def metadata = modMetadata + [
+        version: project.version,
+        fabric_minecraft_range: '>=26.1 <=26.4.1',
+        java_version: java_version,
+        neoforge_minecraft_range: '[26.1,26.4.1]',
+        neoforge_minimum_version: neoforge_minimum_version,
+        required_dependency: 'type = "required"'
+    ]
+    inputs.properties metadata
+    filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
+        expand metadata
+    }
+}
+
 tasks.named('jar') {
     exclude 'META-INF/neoforge.mods.toml'
 }

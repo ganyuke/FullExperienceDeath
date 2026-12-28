@@ -1,3 +1,5 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
 license = "${license}"
 issueTrackerURL = "${issues_url}"
 
@@ -14,14 +16,14 @@ config = "nolostexperience.mixins.json"
 
 [[dependencies.${id}]]
 modId = "minecraft"
-type = "required"
-versionRange = "[${minecraft_version}]"
+${required_dependency}
+versionRange = "${neoforge_minecraft_range}"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${id}]]
 modId = "neoforge"
-type = "required"
+${required_dependency}
 versionRange = "[${neoforge_minimum_version},)"
 ordering = "NONE"
 side = "BOTH"

@@ -8,10 +8,10 @@ In standard Minecraft, you are locked to dropping a measly seven levels of exper
 
 With NoLostExperience, you can now die soundly at night knowing that your untimely demise now results in *no lost experience*.
 
-NoLostExperience supports **Minecraft 26.4** for:
+NoLostExperience is a stupidly compatible modification for Minecraft with individual JARs supporting a wide breadth of versions:
 
-- Bukkit (and thus Spigot and Paper)
-- NeoForge
-- Fabric
+* Bukkit, Spigot, and Paper: 1.8 to 26.4.1
+* Fabric: 1.14 to 1.21.11, 26.1 to 26.4.1
+* NeoForge: 1.20.2 to 1.21.11, 26.1 to 26.4.1
 
 To be clear, you STILL DROP EXPERIENCE ON DEATH. You just don't also lose experience to the ether. Why not just *keep experience in the first place*? Because that's no fun of course! There's still a challenge with this!
