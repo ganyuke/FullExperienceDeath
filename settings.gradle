@@ -7,4 +7,4 @@ pluginManagement {
 }
 
 rootProject.name = 'NoLostExperience'
-include 'paper', 'mod'
+include 'bukkit', 'mod'

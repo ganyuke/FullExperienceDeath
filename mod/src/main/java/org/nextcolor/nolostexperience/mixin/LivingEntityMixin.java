@@ -1,5 +1,6 @@
-package dev.nolostexperience.mixin;
+package org.nextcolor.nolostexperience.mixin;
 
+import org.nextcolor.nolostexperience.Experience;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -24,17 +25,6 @@ abstract class LivingEntityMixin {
             return vanillaExperience;
         }
 
-        long level = player.experienceLevel;
-        // Sum the XP costs of all completed levels, then add the current bar.
-        long points;
-        if (level <= 16) {
-            points = level * (level + 6);
-        } else if (level <= 31) {
-            points = (level * (5 * level - 81) + 720) / 2;
-        } else {
-            points = (level * (9 * level - 325) + 4440) / 2;
-        }
-        points += Math.round(player.experienceProgress * player.getXpNeededForNextLevel());
-        return (int) Math.min(points, Integer.MAX_VALUE);
+        return Experience.total(player.experienceLevel, player.experienceProgress, player.getXpNeededForNextLevel());
     }
 }

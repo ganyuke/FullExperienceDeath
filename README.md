@@ -1,13 +1,17 @@
 # NoLostExperience
 
-NoLostExperience drops 100% of a player's current XP as orbs on death, including progress toward the next level. When `keepInventory` is enabled, the player keeps their XP.
+Remember dying immediately after killing the Ender Dragon and losing your sweet, sweet, hard-earned 60 levels of experience?
 
-## Install
+In standard Minecraft, you are locked to dropping a measly seven levels of experience!
 
-Use the jar for the server's platform. Paper loads it from `plugins/`. Fabric and NeoForge load it from `mods/`. Minecraft 26.4 and Java 25 are required. Fabric needs Fabric Loader 0.20.1 or later. NeoForge needs 26.4.0.21-beta or later for Minecraft 26.4.
+**NoLostExperience** has a differnet opinion: all players now drop **100% their current expereince** on death, including any expereience toward the next level!
 
-Clients can join without installing anything. There is no configuration.
+With NoLostExperience, you can now die soundly at night knowing that your untimely demise now results in *no lost experience*.
 
-## Build
+NoLostExperience supports **Minecraft 26.4** for:
 
-Run `./gradlew build`. The Paper jar is in `paper/build/libs/`. The Fabric and NeoForge jars are in `mod/build/libs/`.
+- Bukkit (and thus Spigot and Paper)
+- NeoForge
+- Fabric
+
+To be clear, you STILL DROP EXPERIENCE ON DEATH. You just don't also lose experience to the ether. Why not just *keep experience in the first place*? Because that's no fun of course! There's still a challenge with this!

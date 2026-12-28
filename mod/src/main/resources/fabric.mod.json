@@ -1,14 +1,21 @@
 {
   "schemaVersion": 1,
-  "id": "nolostexperience",
+  "id": "${id}",
   "version": "${version}",
-  "name": "NoLostExperience",
-  "description": "Drops all current experience on player death.",
+  "name": "${name}",
+  "description": "${description}",
+  "authors": ["${author}"],
+  "contact": {
+    "homepage": "${url}",
+    "issues": "${issues_url}",
+    "sources": "${url}"
+  },
+  "license": "${license}",
   "environment": "server",
   "mixins": ["nolostexperience.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.20.1",
-    "minecraft": "26.4",
-    "java": ">=25"
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "${minecraft_version}",
+    "java": ">=${java_version}"
   }
 }

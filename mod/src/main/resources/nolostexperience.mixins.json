@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "dev.nolostexperience.mixin",
+  "package": "org.nextcolor.nolostexperience.mixin",
   "server": ["LivingEntityMixin"],
   "injectors": {
     "defaultRequire": 1

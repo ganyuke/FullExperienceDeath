@@ -1,24 +1,27 @@
-license = "All Rights Reserved"
+license = "${license}"
+issueTrackerURL = "${issues_url}"
 
 [[mods]]
-modId = "nolostexperience"
+modId = "${id}"
 version = "${version}"
-displayName = "NoLostExperience"
-description = "Drops all current experience on player death."
+displayName = "${name}"
+description = "${description}"
+authors = "${author}"
+displayURL = "${url}"
 
 [[mixins]]
 config = "nolostexperience.mixins.json"
 
-[[dependencies.nolostexperience]]
+[[dependencies.${id}]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.4]"
+versionRange = "[${minecraft_version}]"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.nolostexperience]]
+[[dependencies.${id}]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.4.0.21-beta,)"
+versionRange = "[${neoforge_minimum_version},)"
 ordering = "NONE"
 side = "BOTH"

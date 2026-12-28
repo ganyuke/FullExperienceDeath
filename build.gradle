@@ -6,25 +6,43 @@ plugins {
 subprojects {
     apply plugin: 'java'
 
-    group = 'dev.nolostexperience'
-    version = '1.0.0+26.4'
+    group = 'org.nextcolor.nolostexperience'
+    version = "${mod_version}+${minecraft_version}"
+    description = mod_description
 
     java {
-        toolchain.languageVersion = JavaLanguageVersion.of(25)
+        toolchain.languageVersion = JavaLanguageVersion.of(java_version.toInteger())
     }
+
+    sourceSets.main.java.srcDir rootProject.file('common/src/main/java')
 
     repositories {
         mavenCentral()
     }
 
     tasks.named('processResources') {
-        inputs.property 'version', project.version
+        from(rootProject.file('LICENSE'))
+        def metadata = [
+            version: project.version,
+            name: mod_name,
+            id: mod_id,
+            author: mod_author,
+            description: mod_description,
+            license: mod_license,
+            url: mod_url,
+            issues_url: "${mod_url}/issues",
+            minecraft_version: minecraft_version,
+            java_version: java_version,
+            fabric_loader_version: fabric_loader_version,
+            neoforge_minimum_version: neoforge_minimum_version
+        ]
+        inputs.properties metadata
         filesMatching(['plugin.yml', 'fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
-            expand version: project.version
+            expand metadata
         }
     }
 }
 
 tasks.named('assemble') {
-    dependsOn ':paper:assemble', ':mod:assemble'
+    dependsOn ':bukkit:assemble', ':mod:assemble'
 }
