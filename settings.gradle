@@ -7,4 +7,4 @@ pluginManagement {
 }
 
 rootProject.name = 'NoLostExperience'
-include 'bukkit', 'mod', 'mod-legacy'
+include 'bukkit', 'mod', 'mod-legacy', 'forge', 'forge-legacy'

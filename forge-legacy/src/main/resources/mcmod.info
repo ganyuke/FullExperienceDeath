@@ -1,0 +1,10 @@
+[
+  {
+    "modid": "${id}",
+    "name": "${name}",
+    "description": "${description}",
+    "version": "${version}",
+    "url": "${url}",
+    "authorList": ["${author}"]
+  }
+]

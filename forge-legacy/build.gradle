@@ -1,0 +1,29 @@
+repositories {
+    maven { url = 'https://maven.minecraftforge.net/' }
+}
+
+dependencies {
+    compileOnly('net.minecraftforge:forge:1.8-11.14.4.1563:universal') {
+        transitive = false
+    }
+}
+
+version = "${mod_version}+legacy"
+base.archivesName = 'NoLostExperience-Forge'
+sourceSets.main.java.srcDir rootProject.file('forge-common/src/main/java')
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8
+}
+
+tasks.named('jar') {
+    manifest.attributes('Implementation-Version': project.version)
+}
+
+tasks.named('processResources') {
+    def metadata = modMetadata + [version: project.version]
+    inputs.properties metadata
+    filesMatching('mcmod.info') {
+        expand metadata
+    }
+}

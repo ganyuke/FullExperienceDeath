@@ -38,5 +38,5 @@ subprojects {
 }
 
 tasks.named('assemble') {
-    dependsOn ':bukkit:assemble', ':mod:assemble', ':mod-legacy:assemble'
+    dependsOn ':bukkit:assemble', ':mod:assemble', ':mod-legacy:assemble', ':forge:assemble', ':forge-legacy:assemble'
 }

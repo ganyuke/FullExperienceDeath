@@ -1,0 +1,20 @@
+modLoader = "javafml"
+loaderVersion = "[25,)"
+license = "${license}"
+issueTrackerURL = "${issues_url}"
+
+[[mods]]
+modId = "${id}"
+version = "${version}"
+displayName = "${name}"
+description = "${description}"
+authors = "${author}"
+displayURL = "${url}"
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.13.2,1.20.1]"
+ordering = "NONE"
+side = "BOTH"
