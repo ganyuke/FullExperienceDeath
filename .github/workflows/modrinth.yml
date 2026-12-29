@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 env:
-  MODRINTH_ID: no-lost-experience
+  MODRINTH_ID: MZCiQcY1
 
 jobs:
   publish:
