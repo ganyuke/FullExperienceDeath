@@ -23,10 +23,10 @@ tasks.named('processResources') {
         required_dependency: 'type = "required"'
     ]
     def neoforgeMetadata = metadata + [
+        neoforge_mod_loader: 'lowcodefml',
         version: "${mod_version}+neoforge-1.20.2-1.21.11"
     ]
     def olderNeoForge = neoforgeMetadata + [
-        neoforge_mod_loader: 'lowcodefml',
         neoforge_minecraft_range: '[1.20.2,1.20.4]',
         neoforge_minimum_version: '20.2',
         required_dependency: 'mandatory = true'
