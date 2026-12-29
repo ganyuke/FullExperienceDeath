@@ -1,4 +1,4 @@
-modLoader = "javafml"
+modLoader = "${neoforge_mod_loader}"
 loaderVersion = "[1,)"
 license = "${license}"
 issueTrackerURL = "${issues_url}"

@@ -12,7 +12,8 @@ ext.modMetadata = [
     license: mod_license,
     url: mod_url,
     issues_url: "${mod_url}/issues",
-    fabric_loader_version: fabric_loader_version
+    fabric_loader_version: fabric_loader_version,
+    neoforge_mod_loader: 'javafml'
 ]
 
 subprojects {
