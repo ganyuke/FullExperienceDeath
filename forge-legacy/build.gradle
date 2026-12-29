@@ -8,7 +8,7 @@ dependencies {
     }
 }
 
-version = "${mod_version}+legacy"
+version = "${mod_version}+forge-1.8-1.12.2"
 base.archivesName = 'NoLostExperience-Forge'
 sourceSets.main.java.srcDir rootProject.file('forge-common/src/main/java')
 

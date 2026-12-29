@@ -8,7 +8,7 @@ dependencies {
     }
 }
 
-version = mod_version
+version = "${mod_version}+bukkit-1.8"
 base.archivesName = 'NoLostExperience-Bukkit'
 
 tasks.withType(JavaCompile).configureEach {

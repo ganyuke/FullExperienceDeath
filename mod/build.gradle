@@ -5,10 +5,11 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
 }
 
+version = "${mod_version}+fabric-26.1-26.4.1"
 base.archivesName = 'NoLostExperience-Fabric'
 
 tasks.named('processResources') {
-    def metadata = modMetadata + [
+    def fabricMetadata = modMetadata + [
         version: project.version,
         fabric_minecraft_range: '>=26.1 <=26.4.1',
         java_version: java_version,
@@ -16,9 +17,16 @@ tasks.named('processResources') {
         neoforge_minimum_version: neoforge_minimum_version,
         required_dependency: 'type = "required"'
     ]
-    inputs.properties metadata
-    filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
-        expand metadata
+    def neoforgeMetadata = fabricMetadata + [
+        version: "${mod_version}+neoforge-26.1-26.4.1"
+    ]
+    inputs.properties fabricMetadata
+    inputs.property 'neoforgeMetadata', neoforgeMetadata
+    filesMatching('fabric.mod.json') {
+        expand fabricMetadata
+    }
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand neoforgeMetadata
     }
 }
 
@@ -28,6 +36,7 @@ tasks.named('jar') {
 
 def neoforgeJar = tasks.register('neoforgeJar', Jar) {
     archiveBaseName = 'NoLostExperience-NeoForge'
+    archiveVersion = "${mod_version}+neoforge-26.1-26.4.1"
     from(sourceSets.main.output) {
         exclude 'fabric.mod.json'
     }

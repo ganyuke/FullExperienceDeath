@@ -55,13 +55,14 @@ jobs:
         with:
           modrinth-id: ${{ env.MODRINTH_ID }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: dist/NoLostExperience-Bukkit-${{ steps.version.outputs.version }}.jar
-          name: NoLostExperience ${{ steps.version.outputs.version }} Bukkit
-          version: ${{ steps.version.outputs.version }}+bukkit
+          files: dist/NoLostExperience-Bukkit-${{ steps.version.outputs.version }}+bukkit-1.8.jar
+          name: NoLostExperience v${{ steps.version.outputs.version }} for Bukkit on Minecraft 1.8+
+          version: ${{ steps.version.outputs.version }}+bukkit-1.8
           loaders: |
             bukkit
             spigot
             paper
+            purpur
           game-versions: |
             [1.8,1.21.11]
             [26.1,26.4.1]
@@ -74,9 +75,9 @@ jobs:
         with:
           modrinth-id: ${{ env.MODRINTH_ID }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: dist/NoLostExperience-Fabric-${{ steps.version.outputs.version }}+legacy.jar
-          name: NoLostExperience ${{ steps.version.outputs.version }} Fabric 1.14-1.21.11
-          version: ${{ steps.version.outputs.version }}+fabric-legacy
+          files: dist/NoLostExperience-Fabric-${{ steps.version.outputs.version }}+fabric-1.14-1.21.11.jar
+          name: NoLostExperience v${{ steps.version.outputs.version }} for Fabric on Minecraft 1.14-1.21.11
+          version: ${{ steps.version.outputs.version }}+fabric-1.14-1.21.11
           loaders: fabric
           game-versions: "[1.14,1.21.11]"
           game-version-filter: releases
@@ -88,9 +89,9 @@ jobs:
         with:
           modrinth-id: ${{ env.MODRINTH_ID }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: dist/NoLostExperience-Fabric-${{ steps.version.outputs.version }}+26.4.jar
-          name: NoLostExperience ${{ steps.version.outputs.version }} Fabric 26.1-26.4.1
-          version: ${{ steps.version.outputs.version }}+fabric
+          files: dist/NoLostExperience-Fabric-${{ steps.version.outputs.version }}+fabric-26.1-26.4.1.jar
+          name: NoLostExperience v${{ steps.version.outputs.version }} for Fabric on Minecraft 26.1-26.4.1
+          version: ${{ steps.version.outputs.version }}+fabric-26.1-26.4.1
           loaders: fabric
           game-versions: "[26.1,26.4.1]"
           game-version-filter: releases
@@ -102,9 +103,9 @@ jobs:
         with:
           modrinth-id: ${{ env.MODRINTH_ID }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: dist/NoLostExperience-Forge-${{ steps.version.outputs.version }}+legacy.jar
-          name: NoLostExperience ${{ steps.version.outputs.version }} Forge 1.8-1.12.2
-          version: ${{ steps.version.outputs.version }}+forge-legacy
+          files: dist/NoLostExperience-Forge-${{ steps.version.outputs.version }}+forge-1.8-1.12.2.jar
+          name: NoLostExperience v${{ steps.version.outputs.version }} for Forge on Minecraft 1.8-1.12.2
+          version: ${{ steps.version.outputs.version }}+forge-1.8-1.12.2
           loaders: forge
           game-versions: "[1.8,1.12.2]"
           game-version-filter: releases
@@ -116,9 +117,9 @@ jobs:
         with:
           modrinth-id: ${{ env.MODRINTH_ID }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: dist/NoLostExperience-Forge-${{ steps.version.outputs.version }}+1.13.2-1.20.1.jar
-          name: NoLostExperience ${{ steps.version.outputs.version }} Forge 1.13.2-1.20.1
-          version: ${{ steps.version.outputs.version }}+forge
+          files: dist/NoLostExperience-Forge-${{ steps.version.outputs.version }}+forge-1.13.2-1.20.1.jar
+          name: NoLostExperience v${{ steps.version.outputs.version }} for Forge on Minecraft 1.13.2-1.20.1
+          version: ${{ steps.version.outputs.version }}+forge-1.13.2-1.20.1
           loaders: forge
           game-versions: "[1.13.2,1.20.1]"
           game-version-filter: releases
@@ -130,8 +131,8 @@ jobs:
         with:
           modrinth-id: ${{ env.MODRINTH_ID }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: dist/NoLostExperience-Forge-${{ steps.version.outputs.version }}+1.13.2-1.20.1.jar
-          name: NoLostExperience ${{ steps.version.outputs.version }} NeoForge 1.20.1
+          files: dist/NoLostExperience-Forge-${{ steps.version.outputs.version }}+forge-1.13.2-1.20.1.jar
+          name: NoLostExperience v${{ steps.version.outputs.version }} for NeoForge on Minecraft 1.20.1
           version: ${{ steps.version.outputs.version }}+neoforge-1.20.1
           loaders: neoforge
           game-versions: "1.20.1"
@@ -144,9 +145,9 @@ jobs:
         with:
           modrinth-id: ${{ env.MODRINTH_ID }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: dist/NoLostExperience-NeoForge-${{ steps.version.outputs.version }}+legacy.jar
-          name: NoLostExperience ${{ steps.version.outputs.version }} NeoForge 1.20.2-1.21.11
-          version: ${{ steps.version.outputs.version }}+neoforge-legacy
+          files: dist/NoLostExperience-NeoForge-${{ steps.version.outputs.version }}+neoforge-1.20.2-1.21.11.jar
+          name: NoLostExperience v${{ steps.version.outputs.version }} for NeoForge on Minecraft 1.20.2-1.21.11
+          version: ${{ steps.version.outputs.version }}+neoforge-1.20.2-1.21.11
           loaders: neoforge
           game-versions: "[1.20.2,1.21.11]"
           game-version-filter: releases
@@ -158,9 +159,9 @@ jobs:
         with:
           modrinth-id: ${{ env.MODRINTH_ID }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: dist/NoLostExperience-NeoForge-${{ steps.version.outputs.version }}+26.4.jar
-          name: NoLostExperience ${{ steps.version.outputs.version }} NeoForge 26.1-26.4.1
-          version: ${{ steps.version.outputs.version }}+neoforge
+          files: dist/NoLostExperience-NeoForge-${{ steps.version.outputs.version }}+neoforge-26.1-26.4.1.jar
+          name: NoLostExperience v${{ steps.version.outputs.version }} for NeoForge on Minecraft 26.1-26.4.1
+          version: ${{ steps.version.outputs.version }}+neoforge-26.1-26.4.1
           loaders: neoforge
           game-versions: "[26.1,26.4.1]"
           game-version-filter: releases
