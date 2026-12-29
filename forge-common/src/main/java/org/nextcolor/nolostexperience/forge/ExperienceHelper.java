@@ -2,8 +2,8 @@ package org.nextcolor.nolostexperience.forge;
 
 import org.nextcolor.nolostexperience.Experience;
 
-final class DeathDrop {
-    private DeathDrop() {
+final class ExperienceHelper {
+    private ExperienceHelper() {
     }
 
     static int experience(ForgeCompat compat, Object dropEvent, int vanillaDrop) {

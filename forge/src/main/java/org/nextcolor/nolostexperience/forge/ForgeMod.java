@@ -18,6 +18,6 @@ public final class ForgeMod {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onExperienceDrop(LivingExperienceDropEvent event) {
-        event.setDroppedExperience(DeathDrop.experience(compat, event, event.getDroppedExperience()));
+        event.setDroppedExperience(ExperienceHelper.experience(compat, event, event.getDroppedExperience()));
     }
 }
