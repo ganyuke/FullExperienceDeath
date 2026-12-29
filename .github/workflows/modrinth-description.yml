@@ -1,0 +1,44 @@
+name: Modrinth description
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - modrinth.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MODRINTH_ID: no-lost-experience
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Update Modrinth description
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          if [ -z "$MODRINTH_TOKEN" ]; then
+            echo "Missing MODRINTH_TOKEN repository secret."
+            exit 1
+          fi
+
+          jq -Rs '{body: .}' modrinth.md > payload.json
+
+          status=$(curl -sS -o response.txt -w "%{http_code}" \
+            -X PATCH "https://api.modrinth.com/v2/project/${MODRINTH_ID}" \
+            -H "Authorization: ${MODRINTH_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -H "User-Agent: NoLostExperienceModrinthSync/1.0" \
+            --data @payload.json)
+
+          if [ "$status" != "204" ]; then
+            echo "Modrinth API returned HTTP $status"
+            cat response.txt
+            exit 1
+          fi

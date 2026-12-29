@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Read version
+        id: version
+        run: |
+          version=$(sed -n 's/^mod_version=//p' gradle.properties)
+          tag=${GITHUB_REF_NAME#v}
+          if [ "$tag" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match mod_version $version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Assemble JARs
+        run: ./gradlew assemble --console=plain
+
+      - name: Collect release JARs
+        run: |
+          mkdir -p dist
+          find . -path '*/build/libs/*.jar' ! -name '*-dev.jar' ! -name '*-sources.jar' -exec cp {} dist/ \;
+          (cd dist && sha256sum *.jar > SHA256SUMS)
+          ls -l dist
+
+      - name: Attest JARs
+        id: attest
+        uses: actions/attest@v4
+        with:
+          subject-path: dist/*.jar
+
+      - name: Collect attestation bundle
+        run: cp "${{ steps.attest.outputs.bundle-path }}" "dist/NoLostExperience-${{ steps.version.outputs.version }}.sigstore.json"
+
+      - name: Create draft GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: dist/*

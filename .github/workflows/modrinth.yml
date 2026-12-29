@@ -1,0 +1,157 @@
+name: Modrinth
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+env:
+  MODRINTH_ID: no-lost-experience
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read version
+        id: version
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Download release JARs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          gh release download "$GITHUB_REF_NAME" --dir dist --pattern "*.jar"
+          ls -l dist
+
+      - name: Check Modrinth token
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          if [ -z "$MODRINTH_TOKEN" ]; then
+            echo "Missing MODRINTH_TOKEN repository secret."
+            exit 1
+          fi
+
+      - name: Publish Bukkit JAR to Modrinth
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: ${{ env.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/NoLostExperience-Bukkit-${{ steps.version.outputs.version }}.jar
+          name: NoLostExperience ${{ steps.version.outputs.version }} Bukkit
+          version: ${{ steps.version.outputs.version }}+bukkit
+          loaders: |
+            bukkit
+            spigot
+            paper
+          game-versions: |
+            [1.8,1.21.11]
+            [26.1,26.4.1]
+          game-version-filter: releases
+          environment: server
+          java: 8
+
+      - name: Publish legacy Fabric JAR to Modrinth
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: ${{ env.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/NoLostExperience-Fabric-${{ steps.version.outputs.version }}+legacy.jar
+          name: NoLostExperience ${{ steps.version.outputs.version }} Fabric 1.14-1.21.11
+          version: ${{ steps.version.outputs.version }}+fabric-legacy
+          loaders: fabric
+          game-versions: "[1.14,1.21.11]"
+          game-version-filter: releases
+          environment: server
+          java: 8
+
+      - name: Publish Fabric JAR to Modrinth
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: ${{ env.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/NoLostExperience-Fabric-${{ steps.version.outputs.version }}+26.4.jar
+          name: NoLostExperience ${{ steps.version.outputs.version }} Fabric 26.1-26.4.1
+          version: ${{ steps.version.outputs.version }}+fabric
+          loaders: fabric
+          game-versions: "[26.1,26.4.1]"
+          game-version-filter: releases
+          environment: server
+          java: 25
+
+      - name: Publish legacy Forge JAR to Modrinth
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: ${{ env.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/NoLostExperience-Forge-${{ steps.version.outputs.version }}+legacy.jar
+          name: NoLostExperience ${{ steps.version.outputs.version }} Forge 1.8-1.12.2
+          version: ${{ steps.version.outputs.version }}+forge-legacy
+          loaders: forge
+          game-versions: "[1.8,1.12.2]"
+          game-version-filter: releases
+          environment: server
+          java: 8
+
+      - name: Publish Forge JAR to Modrinth
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: ${{ env.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/NoLostExperience-Forge-${{ steps.version.outputs.version }}+1.13.2-1.20.1.jar
+          name: NoLostExperience ${{ steps.version.outputs.version }} Forge 1.13.2-1.20.1
+          version: ${{ steps.version.outputs.version }}+forge
+          loaders: forge
+          game-versions: "[1.13.2,1.20.1]"
+          game-version-filter: releases
+          environment: server
+          java: 8
+
+      - name: Publish Forge JAR for NeoForge 1.20.1 to Modrinth
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: ${{ env.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/NoLostExperience-Forge-${{ steps.version.outputs.version }}+1.13.2-1.20.1.jar
+          name: NoLostExperience ${{ steps.version.outputs.version }} NeoForge 1.20.1
+          version: ${{ steps.version.outputs.version }}+neoforge-1.20.1
+          loaders: neoforge
+          game-versions: "1.20.1"
+          game-version-filter: releases
+          environment: server
+          java: 17
+
+      - name: Publish legacy NeoForge JAR to Modrinth
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: ${{ env.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/NoLostExperience-NeoForge-${{ steps.version.outputs.version }}+legacy.jar
+          name: NoLostExperience ${{ steps.version.outputs.version }} NeoForge 1.20.2-1.21.11
+          version: ${{ steps.version.outputs.version }}+neoforge-legacy
+          loaders: neoforge
+          game-versions: "[1.20.2,1.21.11]"
+          game-version-filter: releases
+          environment: server
+          java: 17
+
+      - name: Publish NeoForge JAR to Modrinth
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: ${{ env.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/NoLostExperience-NeoForge-${{ steps.version.outputs.version }}+26.4.jar
+          name: NoLostExperience ${{ steps.version.outputs.version }} NeoForge 26.1-26.4.1
+          version: ${{ steps.version.outputs.version }}+neoforge
+          loaders: neoforge
+          game-versions: "[26.1,26.4.1]"
+          game-version-filter: releases
+          environment: server
+          java: 25
